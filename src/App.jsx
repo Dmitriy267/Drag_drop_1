@@ -11,13 +11,12 @@ function App() {
     ];
     const [cards, setCards] = useState(initialState);
     const [current, setCarrent] = useState(null);
-    function dragHandlerStart(e, card) {
-        console.log('drag', card);
+    function dragHandlerStart(card) {
         setCarrent(card);
     }
     function dragHandlerDrop(e, card) {
         e.preventDefault();
-        console.log(`drop`, card.id);
+
         setCards(
             cards.map((c) => {
                 if (c.id === card.id) {
@@ -32,10 +31,9 @@ function App() {
         e.target.style.backgroundColor = 'white';
     }
 
-    function dragHandlerOver(e, card) {
+    function dragHandlerOver(e) {
         e.preventDefault();
         e.target.style.backgroundColor = 'lightgray';
-        console.log(`drag`, card);
     }
     function dragHandlerEnd(e) {
         e.target.style.backgroundColor = 'white';
@@ -54,7 +52,7 @@ function App() {
                     className="card"
                     key={card.id}
                     draggable={true}
-                    onDragStart={(e) => dragHandlerStart(e, card)}
+                    onDragStart={() => dragHandlerStart(card)}
                     onDrop={(e) => dragHandlerDrop(e, card)}
                     onDragLeave={(e) => dragHandlerEnd(e, card)}
                     onDragOver={(e) => dragHandlerOver(e, card)}
